@@ -1,0 +1,8 @@
+=== pgrep -a curl ===
+no curl running
+=== resourcequota ===
+NAME                    REQUEST                                                                                            LIMIT                                                                        AGE
+compute-build           requests.cpu: 0/3, requests.memory: 0/14Gi, requests.nvidia.com/gpu: 0/0                           limits.cpu: 0/20, limits.memory: 0/14Gi, limits.nvidia.com/gpu: 0/0          22h
+compute-deploy          requests.cpu: 100m/3, requests.memory: 128Mi/30Gi, requests.nvidia.com/gpu: 0/0                    limits.cpu: 400m/30, limits.memory: 256Mi/30Gi, limits.nvidia.com/gpu: 0/0   22h
+compute-spacerequests   count/spacerequests.toolchain.dev.openshift.com: 0/5                                                                                                                            22h
+storage                 count/persistentvolumeclaims: 0/10, requests.ephemeral-storage: 0/15Gi, requests.storage: 0/80Gi   limits.ephemeral-storage: 0/15Gi                                             22h

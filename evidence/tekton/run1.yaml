@@ -1,0 +1,119 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  annotations:
+    results.tekton.dev/record: korabcenaj-dev/results/973b3c85-e646-4347-ba89-720190a608da/records/973b3c85-e646-4347-ba89-720190a608da
+    results.tekton.dev/result: korabcenaj-dev/results/973b3c85-e646-4347-ba89-720190a608da
+    results.tekton.dev/stored: "true"
+  creationTimestamp: "2026-12-25T14:12:14Z"
+  finalizers:
+  - results.tekton.dev/pipelinerun
+  generateName: hello-ci-
+  generation: 1
+  labels:
+    tekton.dev/pipeline: hello-ci
+  name: hello-ci-c4rhh
+  namespace: korabcenaj-dev
+  resourceVersion: "7430455785"
+  uid: 973b3c85-e646-4347-ba89-720190a608da
+spec:
+  pipelineRef:
+    name: hello-ci
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  timeouts:
+    pipeline: 1h0m0s
+  workspaces:
+  - name: source
+    volumeClaimTemplate:
+      metadata: {}
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+      status: {}
+status:
+  childReferences:
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: hello-ci-c4rhh-clone
+    pipelineTaskName: clone
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: hello-ci-c4rhh-test
+    pipelineTaskName: test
+  completionTime: "2026-12-25T14:12:52Z"
+  conditions:
+  - lastTransitionTime: "2026-12-25T14:12:52Z"
+    message: 'Tasks Completed: 2 (Failed: 1, Cancelled 0), Skipped: 0'
+    reason: Failed
+    status: "False"
+    type: Succeeded
+  pipelineSpec:
+    params:
+    - default: https://github.com/korabcenaj/test-app
+      name: git-url
+      type: string
+    - default: ""
+      name: git-revision
+      type: string
+    tasks:
+    - name: clone
+      params:
+      - name: URL
+        value: https://github.com/korabcenaj/test-app
+      - name: REVISION
+        value: ""
+      - name: DELETE_EXISTING
+        value: "true"
+      taskRef:
+        params:
+        - name: kind
+          value: task
+        - name: name
+          value: git-clone
+        - name: namespace
+          value: openshift-pipelines
+        resolver: cluster
+      workspaces:
+      - name: output
+        workspace: source
+    - name: test
+      runAfter:
+      - clone
+      taskSpec:
+        metadata: {}
+        spec: null
+        steps:
+        - computeResources: {}
+          image: registry.access.redhat.com/ubi9/python-311
+          name: pytest
+          script: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+            python3 -m venv /tmp/venv
+            . /tmp/venv/bin/activate
+            pip install -q -r requirements.txt pytest
+            python -m pytest -q
+          workingDir: $(workspaces.source.path)
+        workspaces:
+        - name: source
+      workspaces:
+      - name: source
+        workspace: source
+    workspaces:
+    - name: source
+  provenance:
+    featureFlags:
+      awaitSidecarReadiness: true
+      coschedule: workspaces
+      enableAPIFields: beta
+      enableProvenanceInStatus: true
+      enforceNonfalsifiability: none
+      maxResultSize: 4096
+      resultExtractionMethod: termination-message
+      runningInEnvWithInjectedSidecars: true
+      verificationNoMatchPolicy: ignore
+  startTime: "2026-12-25T14:12:14Z"

@@ -1,0 +1,10 @@
+File: evidence/step5/B-probes-1replica.log
+Total requests: 56
+Counts per HTTP code:
+  200: 49
+  503: 7
+Non-200 count: 7
+First non-200: 2026-12-24T20:23:53.948Z (503)
+Last non-200:  2026-12-24T20:23:59.946Z (503)
+Longest consecutive non-200 run: 7 requests (2026-12-24T20:23:53.948Z to 2026-12-24T20:23:59.946Z), duration: 6.498 s
+Note: resolution is ~0.5 s plus curl overhead; measures only what an external client sees through the Route.

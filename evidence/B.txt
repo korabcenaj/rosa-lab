@@ -1,0 +1,42 @@
+=== B: oc run userns-test ===
+pod/userns-test created
+=== B: wait Ready ===
+error: timed out waiting for the condition on pods/userns-test
+WAIT_FAILED=1
+=== B: scc and hostUsers ===
+restricted-v2
+false
+=== B: /proc/self/uid_map ===
+error: Internal error occurred: unable to upgrade connection: container not found ("userns-test")
+EXEC_UID_MAP_FAILED=1
+=== B: id ===
+error: Internal error occurred: unable to upgrade connection: container not found ("userns-test")
+EXEC_ID_FAILED=1
+=== B: describe pod tail -20 ===
+  Normal   Pulled  98s  kubelet  spec.containers{userns-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 496ms (496ms including waiting). Image size: 108696194 bytes.
+  Warning  Failed  84s  kubelet  spec.containers{userns-test}: Error: container create failed: time="2026-12-24T14:18:57Z" level=warning msg="config.json has both a userns path to join and a matching userns mapping specified -- you may only provide one. Future versions of runc may return an error with this configuration, please report a bug on <https://github.com/opencontainers/runc> if you see this warning and cannot update your configuration."
+time="2026-12-24T14:18:57Z" level=error msg="runc create failed: unable to start container process: error during container init: unable to setup user: chown /dev/stdout: invalid argument"
+  Normal   Pulled  84s  kubelet  spec.containers{userns-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 473ms (473ms including waiting). Image size: 108696194 bytes.
+  Normal   Pulled  68s  kubelet  spec.containers{userns-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 536ms (536ms including waiting). Image size: 108696194 bytes.
+  Warning  Failed  67s  kubelet  spec.containers{userns-test}: Error: container create failed: time="2026-12-24T14:19:13Z" level=warning msg="config.json has both a userns path to join and a matching userns mapping specified -- you may only provide one. Future versions of runc may return an error with this configuration, please report a bug on <https://github.com/opencontainers/runc> if you see this warning and cannot update your configuration."
+time="2026-12-24T14:19:14Z" level=error msg="runc create failed: unable to start container process: error during container init: unable to setup user: chown /dev/stdout: invalid argument"
+  Normal   Pulled  54s  kubelet  spec.containers{userns-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 484ms (484ms including waiting). Image size: 108696194 bytes.
+  Warning  Failed  53s  kubelet  spec.containers{userns-test}: Error: container create failed: time="2026-12-24T14:19:27Z" level=warning msg="config.json has both a userns path to join and a matching userns mapping specified -- you may only provide one. Future versions of runc may return an error with this configuration, please report a bug on <https://github.com/opencontainers/runc> if you see this warning and cannot update your configuration."
+time="2026-12-24T14:19:27Z" level=error msg="runc create failed: unable to start container process: error during container init: unable to setup user: chown /dev/stdout: invalid argument"
+  Normal   Pulled  41s  kubelet  spec.containers{userns-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 432ms (432ms including waiting). Image size: 108696194 bytes.
+  Warning  Failed  41s  kubelet  spec.containers{userns-test}: Error: container create failed: time="2026-12-24T14:19:40Z" level=warning msg="config.json has both a userns path to join and a matching userns mapping specified -- you may only provide one. Future versions of runc may return an error with this configuration, please report a bug on <https://github.com/opencontainers/runc> if you see this warning and cannot update your configuration."
+time="2026-12-24T14:19:40Z" level=error msg="runc create failed: unable to start container process: error during container init: unable to setup user: chown /dev/stdout: invalid argument"
+  Normal   Pulled  27s  kubelet  spec.containers{userns-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 500ms (500ms including waiting). Image size: 108696194 bytes.
+  Warning  Failed  26s  kubelet  spec.containers{userns-test}: Error: container create failed: time="2026-12-24T14:19:54Z" level=warning msg="config.json has both a userns path to join and a matching userns mapping specified -- you may only provide one. Future versions of runc may return an error with this configuration, please report a bug on <https://github.com/opencontainers/runc> if you see this warning and cannot update your configuration."
+time="2026-12-24T14:19:54Z" level=error msg="runc create failed: unable to start container process: error during container init: unable to setup user: chown /dev/stdout: invalid argument"
+  Normal   Pulling  15s (x9 over 100s)  kubelet  spec.containers{userns-test}: Pulling image "registry.access.redhat.com/ubi9/ubi-minimal"
+  Normal   Pulled   14s                 kubelet  spec.containers{userns-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 742ms (742ms including waiting). Image size: 108696194 bytes.
+  Warning  Failed   14s                 kubelet  spec.containers{userns-test}: Error: container create failed: time="2026-12-24T14:20:07Z" level=warning msg="config.json has both a userns path to join and a matching userns mapping specified -- you may only provide one. Future versions of runc may return an error with this configuration, please report a bug on <https://github.com/opencontainers/runc> if you see this warning and cannot update your configuration."
+time="2026-12-24T14:20:07Z" level=error msg="runc create failed: unable to start container process: error during container init: unable to setup user: chown /dev/stdout: invalid argument"
+=== B: delete pod ===
+pod "userns-test" deleted from korabcenaj-dev namespace
+=== B: oc get pods ===
+NAME                     READY   STATUS      RESTARTS   AGE
+hello-1-build            0/1     Completed   0          37m
+hello-5bbfb9896c-8j7gt   1/1     Running     0          10m
+hello-5bbfb9896c-vrvmn   1/1     Running     0          10m

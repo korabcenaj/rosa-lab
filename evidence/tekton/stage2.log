@@ -1,0 +1,137 @@
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Building hello at commit 58b53a56bfc6ae2254a2dbfd19491e34db64d152
+[pod/hello-ci-l7s2w-build-pod/step-start-build] build.build.openshift.io/hello-2 started
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Cloning "https://github.com/korabcenaj/test-app" ...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] 	Commit:	58b53a56bfc6ae2254a2dbfd19491e34db64d152 (Add tests for / and /health)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] 	Author:	git <git@local>
+[pod/hello-ci-l7s2w-build-pod/step-start-build] 	Date:	Fri Dec 25 15:18:34 2026 +0100
+[pod/hello-ci-l7s2w-build-pod/step-start-build] time="2026-12-25T14:59:09Z" level=info msg="Not using native diff for overlay, this may cause degraded performance for building images: kernel has CONFIG_OVERLAY_FS_REDIRECT_DIR enabled"
+[pod/hello-ci-l7s2w-build-pod/step-start-build] I1225 14:59:09.952440       1 defaults.go:112] Defaulting to storage driver "overlay" with options [mountopt=metacopy=on].
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Caching blobs under "/var/cache/blobs".
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Trying to pull image-registry.openshift-image-registry.svc:5000/openshift/python@sha256:7ca50b614fbaca1ffe115304aa3e4448a6e0a8e6dfaf90f723b6c28736e95216...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Getting image source signatures
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:c8f6ecd4fb08182462fc4842f4f22e2cda7ac0407b78f0d520ac379757889aee
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:6fa2eadd5c3118ce772175c8a1e84935281875b9d7c3962f4d180f3b38be9ad5
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:f9a85d45dcf9a423c5414987b6e0e80f65f7d93e7bf862e03d4266753b7e229b
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:fd1a35e7b7358a07e7da360a51bc0243021c18120896675db6a8cbb71295617a
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying config sha256:e77639ec33c9970017ebd1aedab0d7ff6d3a55a2da2e0742bcd74407685776f5
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Writing manifest to image destination
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Generating dockerfile with builder image image-registry.openshift-image-registry.svc:5000/openshift/python@sha256:7ca50b614fbaca1ffe115304aa3e4448a6e0a8e6dfaf90f723b6c28736e95216
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Adding transient rw bind mount for /run/secrets/rhsm
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 1/9: FROM image-registry.openshift-image-registry.svc:5000/openshift/python@sha256:7ca50b614fbaca1ffe115304aa3e4448a6e0a8e6dfaf90f723b6c28736e95216
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 2/9: LABEL "io.openshift.build.source-location"="https://github.com/korabcenaj/test-app"       "io.openshift.build.image"="image-registry.openshift-image-registry.svc:5000/openshift/python@sha256:7ca50b614fbaca1ffe115304aa3e4448a6e0a8e6dfaf90f723b6c28736e95216"       "io.openshift.build.commit.author"="git <git@local>"       "io.openshift.build.commit.date"="Fri Dec 25 15:18:34 2026 +0100"       "io.openshift.build.commit.id"="58b53a56bfc6ae2254a2dbfd19491e34db64d152"       "io.openshift.build.commit.ref"="HEAD"       "io.openshift.build.commit.message"="Add tests for / and /health"
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 3/9: ENV OPENSHIFT_BUILD_NAME="hello-2"     OPENSHIFT_BUILD_NAMESPACE="korabcenaj-dev"     OPENSHIFT_BUILD_SOURCE="https://github.com/korabcenaj/test-app"     OPENSHIFT_BUILD_COMMIT="58b53a56bfc6ae2254a2dbfd19491e34db64d152"
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 4/9: USER root
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 5/9: COPY upload/src /tmp/src
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 6/9: RUN chown -R 1001:0 /tmp/src
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 7/9: USER 1001
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 8/9: RUN /usr/libexec/s2i/assemble
+[pod/hello-ci-l7s2w-build-pod/step-start-build] ---> Installing application source ...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] ---> Installing dependencies ...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Collecting flask (from -r requirements.txt (line 1))
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Obtaining dependency information for flask from https://files.pythonhosted.org/packages/7f/9c/34f6962f9b9e9c71f6e5ed806e0d0ff03c9d1b0b2340088a0cf4bce09b18/flask-3.1.3-py3-none-any.whl.metadata
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Obtaining dependency information for blinker>=1.9.0 from https://files.pythonhosted.org/packages/10/cb/f2ad4230dc2eb1a74edf38f1a38b9b52277f75bef262d8908e60d957e13c/blinker-1.9.0-py3-none-any.whl.metadata
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Obtaining dependency information for click>=8.1.3 from https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl.metadata
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Obtaining dependency information for itsdangerous>=2.2.0 from https://files.pythonhosted.org/packages/04/96/92447566d16df59b2a776c0fb82dbc4d9e07cd95062562af01e408583fc4/itsdangerous-2.2.0-py3-none-any.whl.metadata
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Obtaining dependency information for jinja2>=3.1.2 from https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl.metadata
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Obtaining dependency information for markupsafe>=2.1.1 from https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Obtaining dependency information for werkzeug>=3.1.0 from https://files.pythonhosted.org/packages/a1/38/df03f564f43cec2684823f3cccae1a652ee7face1cbaa76fb223096e64d7/werkzeug-3.1.9-py3-none-any.whl.metadata
+[pod/hello-ci-l7s2w-build-pod/step-start-build]   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 32.6 MB/s eta 0:00:00
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Downloading click-8.5.1-py3-none-any.whl (126 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 290.9 MB/s eta 0:00:00
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 222.4 MB/s eta 0:00:00
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+[pod/hello-ci-l7s2w-build-pod/step-start-build]    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 185.2 MB/s eta 0:00:00
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Installing collected packages: markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, flask
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Successfully installed blinker-1.9.0 click-8.5.1 flask-3.1.3 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+[pod/hello-ci-l7s2w-build-pod/step-start-build] 
+[pod/hello-ci-l7s2w-build-pod/step-start-build] [notice] A new release of pip is available: 23.2.1 -> 26.3.1
+[pod/hello-ci-l7s2w-build-pod/step-start-build] [notice] To update, run: pip install --upgrade pip
+[pod/hello-ci-l7s2w-build-pod/step-start-build] STEP 9/9: CMD /usr/libexec/s2i/run
+[pod/hello-ci-l7s2w-build-pod/step-start-build] COMMIT temp.builder.openshift.io/korabcenaj-dev/hello-2:8b61bcb4
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Getting image source signatures
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:3200b171908c5b74d4e1781a79a0fc729b13c29fc3ce70687384c8cc349f509d
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:1f96a3ea9bed99b8976631473ef06628ddf163caa9a31b168aeb7b41bf478170
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:177f2b8cc2f851e4748586b9d4ebda4254dae8fa3c5b18ee4f87539f21fff95e
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:a293fa38895772f2b82b78fe0c62259eab9fc6223954cc3d42f16770ed54023f
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:e9bce6a1859b628dfd084957d090f43f1f6f86daaee2c09a9f1e1cb04b71f8e7
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying config sha256:8b610055c581d9926e0d9bb621450f8ffc29d80333c4a88ca1472e4393ef0705
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Writing manifest to image destination
+[pod/hello-ci-l7s2w-build-pod/step-start-build] --> 8b610055c581
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Successfully tagged temp.builder.openshift.io/korabcenaj-dev/hello-2:8b61bcb4
+[pod/hello-ci-l7s2w-build-pod/step-start-build] 8b610055c581d9926e0d9bb621450f8ffc29d80333c4a88ca1472e4393ef0705
+[pod/hello-ci-l7s2w-build-pod/step-start-build] 
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Pushing image image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello:latest ...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Getting image source signatures
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:e9bce6a1859b628dfd084957d090f43f1f6f86daaee2c09a9f1e1cb04b71f8e7
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:c8f6ecd4fb08182462fc4842f4f22e2cda7ac0407b78f0d520ac379757889aee
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:f9a85d45dcf9a423c5414987b6e0e80f65f7d93e7bf862e03d4266753b7e229b
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:6fa2eadd5c3118ce772175c8a1e84935281875b9d7c3962f4d180f3b38be9ad5
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying blob sha256:fd1a35e7b7358a07e7da360a51bc0243021c18120896675db6a8cbb71295617a
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Copying config sha256:8b610055c581d9926e0d9bb621450f8ffc29d80333c4a88ca1472e4393ef0705
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Writing manifest to image destination
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Successfully pushed image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:edc5392db4c749195b8a55fd1170da709ba23e5243d5176daf35e8de9e447021
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Push successful
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Waiting for deployment "hello" rollout to finish: 1 out of 2 new replicas have been updated...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Waiting for deployment "hello" rollout to finish: 1 out of 2 new replicas have been updated...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Waiting for deployment "hello" rollout to finish: 1 out of 2 new replicas have been updated...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Waiting for deployment "hello" rollout to finish: 1 old replicas are pending termination...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] Waiting for deployment "hello" rollout to finish: 1 old replicas are pending termination...
+[pod/hello-ci-l7s2w-build-pod/step-start-build] deployment "hello" successfully rolled out
+[pod/hello-ci-l7s2w-clone-pod/prepare] 2026/12/25 14:58:36 Entrypoint initialization
+[pod/hello-ci-l7s2w-clone-pod/place-scripts] 2026/12/25 14:58:37 Decoded script /tekton/scripts/script-0-fq9tw
+[pod/hello-ci-l7s2w-test-pod/step-pytest] 
+[pod/hello-ci-l7s2w-test-pod/step-pytest] [notice] A new release of pip available: 22.3.1 -> 26.3.1
+[pod/hello-ci-l7s2w-test-pod/step-pytest] [notice] To update, run: pip install --upgrade pip
+[pod/hello-ci-l7s2w-test-pod/step-pytest] ..                                                                       [100%]
+[pod/hello-ci-l7s2w-test-pod/step-pytest] 2 passed in 0.10s
+[pod/hello-ci-l7s2w-build-pod/prepare] 2026/12/25 14:58:57 Entrypoint initialization
+[pod/hello-ci-l7s2w-build-pod/place-scripts] 2026/12/25 14:58:57 Decoded script /tekton/scripts/script-0-jp5z8
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] Running Script /scripts/prepare.sh
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Preparing the filesystem before cloning the repository...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Deleting all contents of checkout-dir '/workspace/output/'...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] removed directory '/workspace/output//lost+found'
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] Running Script /scripts/git-run.sh
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Setting output workspace as safe directory ('/workspace/output')...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Setting up HTTP_PROXY=''...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Settting up HTTPS_PROXY=''...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Setting up NO_PROXY=''...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Cloning 'https://github.com/korabcenaj/test-app' into '/workspace/output/'...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] + exec git-init -url=https://github.com/korabcenaj/test-app -revision= -refspec= -path=/workspace/output/ -sslVerify=true -submodules=true -depth=1 -sparseCheckoutDirectories=
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] {"level":"info","ts":1798210722.1409364,"caller":"git/git.go:435","msg":"Retrying operation (attempt 1)"}
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] {"level":"info","ts":1798210722.6394422,"caller":"git/git.go:261","msg":"Successfully cloned https://github.com/korabcenaj/test-app @ 58b53a56bfc6ae2254a2dbfd19491e34db64d152 (grafted, HEAD) in path /workspace/output/"}
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] {"level":"info","ts":1798210722.6394794,"caller":"git/git.go:435","msg":"Retrying operation (attempt 1)"}
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] {"level":"info","ts":1798210723.138282,"caller":"git/git.go:318","msg":"Successfully initialized and updated submodules in path /workspace/output/"}
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] Running Script /scripts/report.sh
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Collecting cloned repository information ('/workspace/output/')...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Setting output workspace as safe directory ('/workspace/output')...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Reporting last commit date '1798208314'...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Reporting parsed revision SHA '58b53a56bfc6ae2254a2dbfd19491e34db64d152'...
+[pod/hello-ci-l7s2w-clone-pod/step-prepare-and-run] ---> Phase: Reporting repository URL 'https://github.com/korabcenaj/test-app'...
+[pod/hello-ci-l7s2w-smoke-test-pod/step-curl-service] Health check:
+[pod/hello-ci-l7s2w-smoke-test-pod/step-curl-service] ok
+[pod/hello-ci-l7s2w-smoke-test-pod/step-curl-service] 
+[pod/hello-ci-l7s2w-smoke-test-pod/step-curl-service] Root check:
+[pod/hello-ci-l7s2w-smoke-test-pod/step-curl-service] Hello from OpenShift
+[pod/hello-ci-l7s2w-smoke-test-pod/step-curl-service] 
+[pod/hello-ci-l7s2w-smoke-test-pod/prepare] 2026/12/25 15:00:17 Entrypoint initialization
+[pod/hello-ci-l7s2w-smoke-test-pod/place-scripts] 2026/12/25 15:00:17 Decoded script /tekton/scripts/script-0-kt2ns
+[pod/hello-ci-l7s2w-test-pod/prepare] 2026/12/25 14:58:44 Entrypoint initialization
+[pod/hello-ci-l7s2w-test-pod/place-scripts] 2026/12/25 14:58:44 Decoded script /tekton/scripts/script-0-7dq48

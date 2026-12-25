@@ -1,0 +1,47 @@
+--- evidence/step5/deployment-before.yaml	2026-12-24 20:33:11.495577044 +0100
++++ evidence/step5/deployment-after.yaml	2026-12-24 21:24:54.267525272 +0100
+@@ -2,18 +2,18 @@
+ kind: Deployment
+ metadata:
+   annotations:
+-    deployment.kubernetes.io/revision: "5"
++    deployment.kubernetes.io/revision: "9"
+     image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"hello:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"hello\")].image"}]'
+     openshift.io/generated-by: OpenShiftNewApp
+   creationTimestamp: "2026-12-24T13:42:53Z"
+-  generation: 6
++  generation: 12
+   labels:
+     app: hello
+     app.kubernetes.io/component: hello
+     app.kubernetes.io/instance: hello
+   name: hello
+   namespace: korabcenaj-dev
+-  resourceVersion: "7425384438"
++  resourceVersion: "7426687834"
+   uid: 62ae9fc3-deb2-41da-81f1-4e374a79475a
+ spec:
+   progressDeadlineSeconds: 600
+@@ -79,18 +79,18 @@
+   availableReplicas: 2
+   conditions:
+   - lastTransitionTime: "2026-12-24T13:42:53Z"
+-    lastUpdateTime: "2026-12-24T14:09:11Z"
++    lastUpdateTime: "2026-12-24T20:23:39Z"
+     message: ReplicaSet "hello-5bbfb9896c" has successfully progressed.
+     reason: NewReplicaSetAvailable
+     status: "True"
+     type: Progressing
+-  - lastTransitionTime: "2026-12-24T14:10:07Z"
+-    lastUpdateTime: "2026-12-24T14:10:07Z"
++  - lastTransitionTime: "2026-12-24T20:24:52Z"
++    lastUpdateTime: "2026-12-24T20:24:52Z"
+     message: Deployment has minimum availability.
+     reason: MinimumReplicasAvailable
+     status: "True"
+     type: Available
+-  observedGeneration: 6
++  observedGeneration: 12
+   readyReplicas: 2
+   replicas: 2
+   terminatingReplicas: 0

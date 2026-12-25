@@ -1,0 +1,21 @@
+=== date ===
+Thu Dec 24 08:33:09 PM CET 2026
+Thu Dec 24 07:33:09 PM UTC 2026
+=== deployment hello saved ===
+REPLICAS=2
+READINESS={"failureThreshold":3,"httpGet":{"path":"/health","port":8080,"scheme":"HTTP"},"initialDelaySeconds":3,"periodSeconds":5,"successThreshold":1,"timeoutSeconds":1}
+LIVENESS={"failureThreshold":3,"httpGet":{"path":"/health","port":8080,"scheme":"HTTP"},"initialDelaySeconds":10,"periodSeconds":10,"successThreshold":1,"timeoutSeconds":1}
+=== pods ===
+NAME                     READY   STATUS    RESTARTS   AGE     IP              NODE                          NOMINATED NODE   READINESS GATES
+hello-5bbfb9896c-8j7gt   1/1     Running   0          5h23m   10.128.7.121    ip-10-0-58-50.ec2.internal    <none>           <none>
+hello-5bbfb9896c-vrvmn   1/1     Running   0          5h23m   10.131.22.181   ip-10-0-79-186.ec2.internal   <none>           <none>
+=== resourcequota ===
+NAME                    REQUEST                                                                                            LIMIT                                                                        AGE
+compute-build           requests.cpu: 0/3, requests.memory: 0/14Gi, requests.nvidia.com/gpu: 0/0                           limits.cpu: 0/20, limits.memory: 0/14Gi, limits.nvidia.com/gpu: 0/0          22h
+compute-deploy          requests.cpu: 100m/3, requests.memory: 128Mi/30Gi, requests.nvidia.com/gpu: 0/0                    limits.cpu: 400m/30, limits.memory: 256Mi/30Gi, limits.nvidia.com/gpu: 0/0   22h
+compute-spacerequests   count/spacerequests.toolchain.dev.openshift.com: 0/5                                                                                                                            22h
+storage                 count/persistentvolumeclaims: 0/10, requests.ephemeral-storage: 0/15Gi, requests.storage: 0/80Gi   limits.ephemeral-storage: 0/15Gi                                             22h
+=== curl route ===
+HOST=hello-korabcenaj-dev.apps.rm1.0a51.p1.openshiftapps.com
+Hello from OpenShift
+

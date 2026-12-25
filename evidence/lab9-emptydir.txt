@@ -1,0 +1,17 @@
+pod/lab-emptydir created
+pod/lab-emptydir condition met
+=== Write 20Mi to /scratch (sizeLimit: 10Mi) ===
+20+0 records in
+20+0 records out
+20971520 bytes (21 MB, 20 MiB) copied, 0.0117543 s, 1.8 GB/s
+-rw-r--r--. 1 1001820000 1001820000 20M Dec 25 20:59 /scratch/big
+=== Poll status for eviction (up to 90s) ===
+t=10s status=Running 
+t=20s status=Running 
+t=30s status=Running 
+t=40s status=Running 
+t=50s status=Failed Evicted
+=== Pod message ===
+Evicted: Usage of EmptyDir volume "scratch" exceeds the limit "10Mi". 
+=== Cleanup ===
+pod "lab-emptydir" deleted from korabcenaj-dev namespace

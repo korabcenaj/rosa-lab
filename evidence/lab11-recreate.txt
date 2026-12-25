@@ -1,0 +1,25 @@
+deployment.apps/lab-recreate created
+Waiting for deployment "lab-recreate" rollout to finish: 0 of 1 updated replicas are available...
+deployment "lab-recreate" successfully rolled out
+=== Trigger rollout: VERSION=v1 -> v2 ===
+deployment.apps/lab-recreate updated
+Waiting for deployment "lab-recreate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "lab-recreate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "lab-recreate" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "lab-recreate" rollout to finish: 0 of 1 updated replicas are available...
+deployment "lab-recreate" successfully rolled out
+=== Deployment events (Recreate ordering!) ===
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  lab-recreate-6dc7f46bf8 (0/0 replicas created)
+NewReplicaSet:   lab-recreate-6954dcbbc5 (1/1 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  38s   deployment-controller  Scaled up replica set lab-recreate-6dc7f46bf8 from 0 to 1
+  Normal  ScalingReplicaSet  35s   deployment-controller  Scaled down replica set lab-recreate-6dc7f46bf8 from 1 to 0
+  Normal  ScalingReplicaSet  4s    deployment-controller  Scaled up replica set lab-recreate-6954dcbbc5 from 0 to 1
+=== Cleanup ===
+deployment.apps "lab-recreate" deleted from korabcenaj-dev namespace

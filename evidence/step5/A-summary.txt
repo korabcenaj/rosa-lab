@@ -1,0 +1,10 @@
+File: evidence/step5/A-baseline.log
+Total requests: 58
+Counts per HTTP code:
+  200: 53
+  503: 5
+Non-200 count: 5
+First non-200: 2026-12-24T20:06:47.554Z (503)
+Last non-200:  2026-12-24T20:06:51.712Z (503)
+Longest consecutive non-200 run: 5 requests (2026-12-24T20:06:47.554Z to 2026-12-24T20:06:51.712Z), duration: 4.658 s
+Note: resolution is ~0.5 s plus curl overhead; measures only what an external client sees through the Route.

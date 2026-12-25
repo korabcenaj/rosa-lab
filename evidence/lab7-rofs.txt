@@ -1,0 +1,10 @@
+pod/lab-rofs created
+pod/lab-rofs condition met
+=== Write / vs /tmp + /proc/mounts ===
+touch: cannot touch '/fail': Read-only file system
+ROOT_RC=1
+-rw-r--r--. 1 1001820000 1001820000 0 Dec 25 20:47 /tmp/ok
+overlay / overlay ro,context="system_u:object_r:container_file_t:s0:c7,c43",relatime,lowerdir=/var/lib/containers/storage/overlay/l/J5JVTD4UWPV3HX4Q3NJFFJNB7N,upperdir=/var/lib/containers/storage/overlay/9d12c0afc8f65ab6de25ec1a5bde9f5a9877bf19b38c5310ef82788755edfcce/diff,workdir=/var/lib/containers/storage/overlay/9d12c0afc8f65ab6de25ec1a5bde9f5a9877bf19b38c5310ef82788755edfcce/work,uuid=on,volatile 0 0
+/dev/nvme0n1p4 /tmp xfs rw,seclabel,relatime,attr2,inode64,logbufs=8,logbsize=32k,sunit=8,swidth=8,prjquota 0 0
+=== Cleanup ===
+pod "lab-rofs" deleted from korabcenaj-dev namespace

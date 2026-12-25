@@ -1,0 +1,26 @@
+TARGET_POD=pod/hello-5bbfb9896c-6vf99
+2026-12-25T14:45:19Z busy loop start
+--- 2026-12-25T14:45:19Z ---
+hello   Deployment/hello   cpu: <unknown>/70%   2     5     0     1s
+--- 2026-12-25T14:45:35Z ---
+hello   Deployment/hello   cpu: 2%/70%   2     5     2     18s
+--- 2026-12-25T14:45:53Z ---
+hello   Deployment/hello   cpu: 162%/70%   2     5     2     35s
+--- 2026-12-25T14:46:09Z ---
+hello   Deployment/hello   cpu: 202%/70%   2     5     4     52s
+--- 2026-12-25T14:46:26Z ---
+hello   Deployment/hello   cpu: 201%/70%   2     5     5     69s
+--- 2026-12-25T14:46:43Z ---
+hello   Deployment/hello   cpu: 134%/70%   2     5     5     86s
+--- 2026-12-25T14:47:00Z ---
+hello   Deployment/hello   cpu: 102%/70%   2     5     5     102s
+--- 2026-12-25T14:47:16Z ---
+hello   Deployment/hello   cpu: 81%/70%   2     5     5     119s
+command terminated with exit code 124
+2026-12-25T14:47:21Z busy loop end
+--- 2026-12-25T14:47:33Z ---
+hello   Deployment/hello   cpu: 82%/70%   2     5     5     2m16s
+--- 2026-12-25T14:47:50Z ---
+hello   Deployment/hello   cpu: 29%/70%   2     5     5     2m32s
+--- 2026-12-25T14:48:06Z ---
+hello   Deployment/hello   cpu: 2%/70%   2     5     5     2m49s

@@ -1,0 +1,38 @@
+apiVersion: project.openshift.io/v1
+kind: Project
+metadata:
+  annotations:
+    openshift.io/description: korabcenaj-dev
+    openshift.io/display-name: korabcenaj-dev
+    openshift.io/requester: korabcenaj
+    openshift.io/sa.scc.mcs: s0:c43,c7
+    openshift.io/sa.scc.supplemental-groups: 1001820000/10000
+    openshift.io/sa.scc.uid-range: 1001820000/10000
+    security.openshift.io/MinimallySufficientPodSecurityStandard: baseline
+    toolchain.dev.openshift.com/last-applied-configuration: '{"apiVersion":"v1","kind":"Namespace","metadata":{"annotations":{"openshift.io/description":"korabcenaj-dev","openshift.io/display-name":"korabcenaj-dev","openshift.io/requester":"korabcenaj"},"labels":{"modelmesh-enabled":"true","name":"korabcenaj-dev","opendatahub.io/dashboard":"true","toolchain.dev.openshift.com/provider":"codeready-toolchain","toolchain.dev.openshift.com/space":"korabcenaj","toolchain.dev.openshift.com/type":"dev"},"name":"korabcenaj-dev"}}'
+    toolchain.dev.openshift.com/last-applied-space-roles: '[{"templateRef":"base1ns-admin-88b275d-88b275d","usernames":["korabcenaj"]}]'
+  creationTimestamp: "2026-12-23T21:27:50Z"
+  labels:
+    kubernetes.io/metadata.name: korabcenaj-dev
+    modelmesh-enabled: "true"
+    name: korabcenaj-dev
+    opendatahub.io/dashboard: "true"
+    openshift-pipelines.tekton.dev/namespace-reconcile-version: 1.24.5
+    openshift-pipelines.tekton.dev/namespace-trusted-configmaps-version: 1.24.5
+    pod-security.kubernetes.io/audit: baseline
+    pod-security.kubernetes.io/audit-version: latest
+    pod-security.kubernetes.io/warn: baseline
+    pod-security.kubernetes.io/warn-version: latest
+    toolchain.dev.openshift.com/provider: codeready-toolchain
+    toolchain.dev.openshift.com/space: korabcenaj
+    toolchain.dev.openshift.com/templateref: base1ns-dev-76c0f5e-76c0f5e
+    toolchain.dev.openshift.com/tier: base1ns
+    toolchain.dev.openshift.com/type: dev
+  name: korabcenaj-dev
+  resourceVersion: "7421886388"
+  uid: 114eb222-d48d-408a-8fb5-692279d6e09d
+spec:
+  finalizers:
+  - kubernetes
+status:
+  phase: Active

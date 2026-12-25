@@ -1,0 +1,211 @@
+=== date ===
+Thu Dec 24 03:14:22 PM CET 2026
+Thu Dec 24 02:14:22 PM UTC 2026
+=== project creationTimestamp ===
+2026-12-23T21:27:50Z
+=== build hello-1 timestamps ===
+2026-12-24T13:42:53Z 2026-12-24T13:43:50Z
+=== resources created ===
+KIND          NAME               CREATED
+BuildConfig   hello              2026-12-24T13:42:53Z
+Build         hello-1            2026-12-24T13:42:53Z
+ImageStream   hello              2026-12-24T13:42:52Z
+Deployment    hello              2026-12-24T13:42:53Z
+ReplicaSet    hello-5bbfb9896c   2026-12-24T14:08:55Z
+ReplicaSet    hello-5dfd995f6b   2026-12-24T14:08:53Z
+ReplicaSet    hello-65f8cf4df8   2026-12-24T13:43:49Z
+ReplicaSet    hello-67d7d5646f   2026-12-24T13:56:45Z
+ReplicaSet    hello-7bd758dd4b   2026-12-24T13:42:53Z
+Service       hello              2026-12-24T13:42:53Z
+Route         hello              2026-12-24T13:46:55Z
+=== route hello yaml with managedFields ===
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  annotations:
+    openshift.io/host.generated: "true"
+  creationTimestamp: "2026-12-24T13:46:55Z"
+  generation: 2
+  labels:
+    app: hello
+    app.kubernetes.io/component: hello
+    app.kubernetes.io/instance: hello
+  managedFields:
+  - apiVersion: route.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:metadata:
+        f:labels:
+          .: {}
+          f:app: {}
+          f:app.kubernetes.io/component: {}
+          f:app.kubernetes.io/instance: {}
+      f:spec:
+        f:port:
+          .: {}
+          f:targetPort: {}
+        f:to:
+          f:kind: {}
+          f:name: {}
+          f:weight: {}
+        f:wildcardPolicy: {}
+    manager: oc
+    operation: Update
+    time: "2026-12-24T13:46:55Z"
+  - apiVersion: route.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:status:
+        f:ingress: {}
+    manager: openshift-router
+    operation: Update
+    subresource: status
+    time: "2026-12-24T13:46:55Z"
+  - apiVersion: route.openshift.io/v1
+    fieldsType: FieldsV1
+    fieldsV1:
+      f:spec:
+        f:tls:
+          .: {}
+          f:insecureEdgeTerminationPolicy: {}
+          f:termination: {}
+    manager: kubectl-patch
+    operation: Update
+    time: "2026-12-24T13:51:49Z"
+  name: hello
+  namespace: korabcenaj-dev
+  resourceVersion: "7425319655"
+  uid: 761ee1fa-59d7-4890-96f1-ea8d095af4ed
+spec:
+  host: hello-korabcenaj-dev.apps.rm1.0a51.p1.openshiftapps.com
+  port:
+    targetPort: 8080-tcp
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: hello
+    weight: 100
+  wildcardPolicy: None
+status:
+  ingress:
+  - conditions:
+    - lastTransitionTime: "2026-12-24T13:46:55Z"
+      status: "True"
+      type: Admitted
+    host: hello-korabcenaj-dev.apps.rm1.0a51.p1.openshiftapps.com
+    routerCanonicalHostname: router-default.apps.rm1.0a51.p1.openshiftapps.com
+    routerName: default
+    wildcardPolicy: None
+=== events ===
+LAST SEEN   TYPE      REASON              OBJECT                                            MESSAGE
+5m37s       Normal    Scheduled           pod/hello-5bbfb9896c-k77mf                        Successfully assigned korabcenaj-dev/hello-5bbfb9896c-k77mf to ip-10-0-49-200.ec2.internal
+73m         Normal    Scheduled           pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Successfully assigned korabcenaj-dev/workspace8429adb879c444d7-789f8c6dd7-z5zzh to ip-10-0-49-200.ec2.internal
+17m         Normal    Scheduled           pod/hello-67d7d5646f-mhgdd                        Successfully assigned korabcenaj-dev/hello-67d7d5646f-mhgdd to ip-10-0-61-215.ec2.internal
+6m47s       Normal    Scheduled           pod/hello-67d7d5646f-n7hkf                        Successfully assigned korabcenaj-dev/hello-67d7d5646f-n7hkf to ip-10-0-58-50.ec2.internal
+5m39s       Normal    Scheduled           pod/hello-5dfd995f6b-fddnc                        Successfully assigned korabcenaj-dev/hello-5dfd995f6b-fddnc to ip-10-0-58-50.ec2.internal
+30m         Normal    Scheduled           pod/hello-65f8cf4df8-62n4j                        Successfully assigned korabcenaj-dev/hello-65f8cf4df8-62n4j to ip-10-0-79-186.ec2.internal
+4m33s       Normal    Scheduled           pod/hello-5bbfb9896c-vrvmn                        Successfully assigned korabcenaj-dev/hello-5bbfb9896c-vrvmn to ip-10-0-79-186.ec2.internal
+4m33s       Normal    Scheduled           pod/hello-5bbfb9896c-8j7gt                        Successfully assigned korabcenaj-dev/hello-5bbfb9896c-8j7gt to ip-10-0-58-50.ec2.internal
+4m54s       Normal    Scheduled           pod/hello-5bbfb9896c-g5r2g                        Successfully assigned korabcenaj-dev/hello-5bbfb9896c-g5r2g to ip-10-0-79-186.ec2.internal
+31m         Normal    Scheduled           pod/hello-1-build                                 Successfully assigned korabcenaj-dev/hello-1-build to ip-10-0-45-156.ec2.internal
+73m         Normal    Pulling             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Pulling image "registry.redhat.io/web-terminal/web-terminal-tooling-rhel9@sha256:0b7f24a14929daef656fbbdb70e55238924057a9cb52234a5fcca8a287e9d0e3"
+73m         Normal    AddedInterface      pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Add eth0 [10.131.4.96/23] from ovn-kubernetes
+73m         Normal    SuccessfulCreate    replicaset/workspace8429adb879c444d7-789f8c6dd7   Created pod: workspace8429adb879c444d7-789f8c6dd7-z5zzh
+73m         Normal    ScalingReplicaSet   deployment/workspace8429adb879c444d7              Scaled up replica set workspace8429adb879c444d7-789f8c6dd7 from 0 to 1
+73m         Normal    Pulled              pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Successfully pulled image "registry.redhat.io/web-terminal/web-terminal-tooling-rhel9@sha256:0b7f24a14929daef656fbbdb70e55238924057a9cb52234a5fcca8a287e9d0e3" in 746ms (746ms including waiting). Image size: 842601180 bytes.
+73m         Normal    Started             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Container started
+73m         Normal    Created             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Container created
+73m         Normal    Pulling             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Pulling image "registry.redhat.io/web-terminal/web-terminal-exec-rhel9@sha256:ad2e1604e05a84f0a301ea6a6554cb6ef847789bfe635520dbace820fde29f7a"
+73m         Normal    Started             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Container started
+73m         Normal    Created             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Container created
+73m         Normal    Pulled              pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Successfully pulled image "registry.redhat.io/web-terminal/web-terminal-exec-rhel9@sha256:ad2e1604e05a84f0a301ea6a6554cb6ef847789bfe635520dbace820fde29f7a" in 861ms (861ms including waiting). Image size: 163280319 bytes.
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-vst4l" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Normal    ScalingReplicaSet   deployment/hello                                  Scaled up replica set hello-7bd758dd4b from 0 to 1
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-cqlpj" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-xxhdh" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-ddxrf" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-s4brd" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-zhrcf" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Normal    Started             pod/hello-1-build                                 Container started
+31m         Normal    BuildStarted        build/hello-1                                     Build korabcenaj-dev/hello-1 is now running
+31m         Normal    AddedInterface      pod/hello-1-build                                 Add eth0 [10.129.18.32/23] from ovn-kubernetes
+31m         Normal    Pulled              pod/hello-1-build                                 Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4f2e1fd3a86e4cbd5eb93680cba31cd1a632062f928ac5312b2165716c2c0260" already present on machine and can be accessed by the pod
+31m         Normal    Created             pod/hello-1-build                                 Container created
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-hhztg" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-5sbmk" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Normal    Pulled              pod/hello-1-build                                 Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4f2e1fd3a86e4cbd5eb93680cba31cd1a632062f928ac5312b2165716c2c0260" already present on machine and can be accessed by the pod
+31m         Normal    Started             pod/hello-1-build                                 Container started
+31m         Normal    Pulled              pod/hello-1-build                                 Container image "quay.io/openshift-release-dev/ocp-v4.0-art-dev@sha256:4f2e1fd3a86e4cbd5eb93680cba31cd1a632062f928ac5312b2165716c2c0260" already present on machine and can be accessed by the pod
+31m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       Error creating: Pod "hello-7bd758dd4b-wpt8k" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+31m         Normal    Created             pod/hello-1-build                                 Container created
+31m         Normal    Created             pod/hello-1-build                                 Container created
+31m         Normal    Started             pod/hello-1-build                                 Container started
+30m         Warning   FailedCreate        replicaset/hello-7bd758dd4b                       (combined from similar events): Error creating: Pod "hello-7bd758dd4b-q28xx" is invalid: spec.containers[0].image: Invalid value: " ": must not have leading or trailing whitespace
+30m         Normal    ScalingReplicaSet   deployment/hello                                  Scaled up replica set hello-65f8cf4df8 from 0 to 1
+30m         Normal    SuccessfulCreate    replicaset/hello-65f8cf4df8                       Created pod: hello-65f8cf4df8-62n4j
+30m         Normal    Pulling             pod/hello-65f8cf4df8-62n4j                        Pulling image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc"
+30m         Normal    AddedInterface      pod/hello-65f8cf4df8-62n4j                        Add eth0 [10.131.22.128/23] from ovn-kubernetes
+30m         Normal    BuildCompleted      build/hello-1                                     Build korabcenaj-dev/hello-1 completed successfully
+30m         Normal    Started             pod/hello-65f8cf4df8-62n4j                        Container started
+30m         Normal    Created             pod/hello-65f8cf4df8-62n4j                        Container created
+30m         Normal    ScalingReplicaSet   deployment/hello                                  Scaled down replica set hello-7bd758dd4b from 1 to 0
+30m         Normal    Pulled              pod/hello-65f8cf4df8-62n4j                        Successfully pulled image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" in 8.466s (8.466s including waiting). Image size: 941823460 bytes.
+24m         Normal    Killing             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Stopping container web-terminal-tooling
+24m         Normal    Killing             pod/workspace8429adb879c444d7-789f8c6dd7-z5zzh    Stopping container web-terminal-exec
+17m         Normal    SuccessfulCreate    replicaset/hello-67d7d5646f                       Created pod: hello-67d7d5646f-mhgdd
+17m         Normal    ScalingReplicaSet   deployment/hello                                  Scaled up replica set hello-67d7d5646f from 0 to 1
+17m         Normal    AddedInterface      pod/hello-67d7d5646f-mhgdd                        Add eth0 [10.128.8.132/23] from ovn-kubernetes
+17m         Normal    Pulling             pod/hello-67d7d5646f-mhgdd                        Pulling image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc"
+17m         Normal    Pulled              pod/hello-67d7d5646f-mhgdd                        Successfully pulled image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" in 4.269s (4.269s including waiting). Image size: 941823460 bytes.
+17m         Normal    ScalingReplicaSet   deployment/hello                                  Scaled down replica set hello-65f8cf4df8 from 1 to 0
+17m         Normal    Killing             pod/hello-65f8cf4df8-62n4j                        Stopping container hello
+17m         Normal    SuccessfulDelete    replicaset/hello-65f8cf4df8                       Deleted pod: hello-65f8cf4df8-62n4j
+13m         Normal    Created             pod/hello-67d7d5646f-mhgdd                        Container created
+13m         Normal    Pulled              pod/hello-67d7d5646f-mhgdd                        Container image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" already present on machine and can be accessed by the pod
+13m         Normal    Started             pod/hello-67d7d5646f-mhgdd                        Container started
+6m48s       Normal    Killing             pod/hello-67d7d5646f-mhgdd                        Stopping container hello
+6m48s       Normal    SuccessfulCreate    replicaset/hello-67d7d5646f                       Created pod: hello-67d7d5646f-n7hkf
+6m47s       Normal    Pulling             pod/hello-67d7d5646f-n7hkf                        Pulling image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc"
+6m47s       Normal    AddedInterface      pod/hello-67d7d5646f-n7hkf                        Add eth0 [10.128.7.118/23] from ovn-kubernetes
+6m39s       Normal    Pulled              pod/hello-67d7d5646f-n7hkf                        Successfully pulled image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" in 8.152s (8.152s including waiting). Image size: 941823460 bytes.
+6m38s       Normal    Created             pod/hello-67d7d5646f-n7hkf                        Container created
+6m38s       Normal    Started             pod/hello-67d7d5646f-n7hkf                        Container started
+5m40s       Normal    ScalingReplicaSet   deployment/hello                                  Scaled up replica set hello-5dfd995f6b from 0 to 1
+5m40s       Normal    SuccessfulCreate    replicaset/hello-5dfd995f6b                       Created pod: hello-5dfd995f6b-fddnc
+5m39s       Normal    Pulled              pod/hello-5dfd995f6b-fddnc                        Container image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" already present on machine and can be accessed by the pod
+5m39s       Normal    AddedInterface      pod/hello-5dfd995f6b-fddnc                        Add eth0 [10.128.7.120/23] from ovn-kubernetes
+5m38s       Normal    Created             pod/hello-5dfd995f6b-fddnc                        Container created
+5m38s       Normal    SuccessfulCreate    replicaset/hello-5bbfb9896c                       Created pod: hello-5bbfb9896c-k77mf
+5m38s       Normal    SuccessfulDelete    replicaset/hello-5dfd995f6b                       Deleted pod: hello-5dfd995f6b-fddnc
+5m38s       Normal    ScalingReplicaSet   deployment/hello                                  Scaled up replica set hello-5bbfb9896c from 0 to 1
+5m38s       Normal    ScalingReplicaSet   deployment/hello                                  Scaled down replica set hello-5dfd995f6b from 1 to 0
+5m38s       Normal    Started             pod/hello-5dfd995f6b-fddnc                        Container started
+5m37s       Normal    Pulling             pod/hello-5bbfb9896c-k77mf                        Pulling image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc"
+5m37s       Normal    AddedInterface      pod/hello-5bbfb9896c-k77mf                        Add eth0 [10.131.4.135/23] from ovn-kubernetes
+5m36s       Normal    Killing             pod/hello-5dfd995f6b-fddnc                        Stopping container hello
+5m29s       Normal    Pulled              pod/hello-5bbfb9896c-k77mf                        Successfully pulled image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" in 8.251s (8.251s including waiting). Image size: 941823460 bytes.
+5m29s       Normal    Started             pod/hello-5bbfb9896c-k77mf                        Container started
+5m29s       Normal    Created             pod/hello-5bbfb9896c-k77mf                        Container created
+5m22s       Normal    ScalingReplicaSet   deployment/hello                                  Scaled down replica set hello-67d7d5646f from 1 to 0
+5m22s       Normal    Killing             pod/hello-67d7d5646f-n7hkf                        Stopping container hello
+5m22s       Normal    SuccessfulDelete    replicaset/hello-67d7d5646f                       Deleted pod: hello-67d7d5646f-n7hkf
+4m55s       Normal    SuccessfulCreate    replicaset/hello-5bbfb9896c                       Created pod: hello-5bbfb9896c-g5r2g
+4m55s       Normal    ScalingReplicaSet   deployment/hello                                  Scaled up replica set hello-5bbfb9896c from 1 to 2
+4m54s       Normal    AddedInterface      pod/hello-5bbfb9896c-g5r2g                        Add eth0 [10.131.22.175/23] from ovn-kubernetes
+4m54s       Normal    Pulled              pod/hello-5bbfb9896c-g5r2g                        Container image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" already present on machine and can be accessed by the pod
+4m53s       Normal    Started             pod/hello-5bbfb9896c-g5r2g                        Container started
+4m53s       Normal    Created             pod/hello-5bbfb9896c-g5r2g                        Container created
+4m34s       Normal    SuccessfulCreate    replicaset/hello-5bbfb9896c                       Created pod: hello-5bbfb9896c-vrvmn
+4m34s       Normal    SuccessfulCreate    replicaset/hello-5bbfb9896c                       Created pod: hello-5bbfb9896c-8j7gt
+4m34s       Normal    Killing             pod/hello-5bbfb9896c-g5r2g                        Stopping container hello
+4m34s       Normal    Killing             pod/hello-5bbfb9896c-k77mf                        Stopping container hello
+4m33s       Normal    Created             pod/hello-5bbfb9896c-vrvmn                        Container created
+4m33s       Normal    Started             pod/hello-5bbfb9896c-vrvmn                        Container started
+4m33s       Normal    Started             pod/hello-5bbfb9896c-8j7gt                        Container started
+4m33s       Normal    Created             pod/hello-5bbfb9896c-8j7gt                        Container created
+4m33s       Normal    Pulled              pod/hello-5bbfb9896c-vrvmn                        Container image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" already present on machine and can be accessed by the pod
+4m33s       Normal    AddedInterface      pod/hello-5bbfb9896c-vrvmn                        Add eth0 [10.131.22.181/23] from ovn-kubernetes
+4m33s       Normal    Pulled              pod/hello-5bbfb9896c-8j7gt                        Container image "image-registry.openshift-image-registry.svc:5000/korabcenaj-dev/hello@sha256:818b751c29b172637a8a008fb76816fcbcbc74e7d224c83a6293863ac6699bbc" already present on machine and can be accessed by the pod
+4m33s       Normal    AddedInterface      pod/hello-5bbfb9896c-8j7gt                        Add eth0 [10.128.7.121/23] from ovn-kubernetes

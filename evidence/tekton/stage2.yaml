@@ -1,0 +1,168 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  annotations:
+    results.tekton.dev/record: korabcenaj-dev/results/7b198bb9-9b21-4486-916a-24998b71d66e/records/7b198bb9-9b21-4486-916a-24998b71d66e
+    results.tekton.dev/result: korabcenaj-dev/results/7b198bb9-9b21-4486-916a-24998b71d66e
+    results.tekton.dev/stored: "true"
+  creationTimestamp: "2026-12-25T14:58:25Z"
+  finalizers:
+  - results.tekton.dev/pipelinerun
+  generateName: hello-ci-
+  generation: 1
+  labels:
+    tekton.dev/pipeline: hello-ci
+  name: hello-ci-l7s2w
+  namespace: korabcenaj-dev
+  resourceVersion: "7430642545"
+  uid: 7b198bb9-9b21-4486-916a-24998b71d66e
+spec:
+  pipelineRef:
+    name: hello-ci
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  timeouts:
+    pipeline: 1h0m0s
+  workspaces:
+  - name: source
+    volumeClaimTemplate:
+      metadata: {}
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+      status: {}
+status:
+  childReferences:
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: hello-ci-l7s2w-clone
+    pipelineTaskName: clone
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: hello-ci-l7s2w-test
+    pipelineTaskName: test
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: hello-ci-l7s2w-build
+    pipelineTaskName: build
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: hello-ci-l7s2w-smoke-test
+    pipelineTaskName: smoke-test
+  completionTime: "2026-12-25T15:00:20Z"
+  conditions:
+  - lastTransitionTime: "2026-12-25T15:00:20Z"
+    message: 'Tasks Completed: 4 (Failed: 0, Cancelled 0), Skipped: 0'
+    reason: Succeeded
+    status: "True"
+    type: Succeeded
+  pipelineSpec:
+    params:
+    - default: https://github.com/korabcenaj/test-app
+      name: git-url
+      type: string
+    - default: ""
+      name: git-revision
+      type: string
+    tasks:
+    - name: clone
+      params:
+      - name: URL
+        value: https://github.com/korabcenaj/test-app
+      - name: REVISION
+        value: ""
+      - name: DELETE_EXISTING
+        value: "true"
+      taskRef:
+        params:
+        - name: kind
+          value: task
+        - name: name
+          value: git-clone
+        - name: namespace
+          value: openshift-pipelines
+        resolver: cluster
+      workspaces:
+      - name: output
+        workspace: source
+    - name: test
+      runAfter:
+      - clone
+      taskSpec:
+        metadata: {}
+        spec: null
+        steps:
+        - computeResources: {}
+          image: registry.access.redhat.com/ubi9/python-311
+          name: pytest
+          script: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+            python3 -m venv /tmp/venv
+            . /tmp/venv/bin/activate
+            pip install -q -r requirements.txt pytest
+            python -m pytest -q
+          workingDir: $(workspaces.source.path)
+        workspaces:
+        - name: source
+      workspaces:
+      - name: source
+        workspace: source
+    - name: build
+      params:
+      - name: commit
+        value: $(tasks.clone.results.COMMIT)
+      runAfter:
+      - test
+      taskSpec:
+        metadata: {}
+        params:
+        - name: commit
+          type: string
+        spec: null
+        steps:
+        - computeResources: {}
+          image: registry.redhat.io/openshift4/ose-cli:latest
+          name: start-build
+          script: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+            echo "Building hello at commit $(params.commit)"
+            oc start-build hello --commit="$(params.commit)" --follow
+            oc rollout status deployment/hello --timeout=180s
+    - name: smoke-test
+      runAfter:
+      - build
+      taskSpec:
+        metadata: {}
+        spec: null
+        steps:
+        - computeResources: {}
+          image: registry.access.redhat.com/ubi9/ubi-minimal
+          name: curl-service
+          script: |
+            #!/usr/bin/env bash
+            set -euo pipefail
+            echo "Health check:"
+            curl -sf http://hello:8080/health
+            echo ""
+            echo "Root check:"
+            curl -sf http://hello:8080/
+            echo ""
+    workspaces:
+    - name: source
+  provenance:
+    featureFlags:
+      awaitSidecarReadiness: true
+      coschedule: workspaces
+      enableAPIFields: beta
+      enableProvenanceInStatus: true
+      enforceNonfalsifiability: none
+      maxResultSize: 4096
+      resultExtractionMethod: termination-message
+      runningInEnvWithInjectedSidecars: true
+      verificationNoMatchPolicy: ignore
+  startTime: "2026-12-25T14:58:25Z"

@@ -1,0 +1,7 @@
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Thu, 24 Dec 2026 20:36:50 +0100
+      Finished:     Thu, 24 Dec 2026 20:44:09 +0100
+    Ready:          True
+    Restart Count:  1

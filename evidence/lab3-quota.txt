@@ -1,0 +1,25 @@
+deployment.apps/lab-quota created
+=== deployment ===
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+lab-quota   1/2     1            1           11s
+=== pods ===
+NAME                         READY   STATUS    RESTARTS   AGE
+lab-quota-799b7d8f4b-btlq4   1/1     Running   0          12s
+=== replicaset events ===
+  ReplicaFailure   True    FailedCreate
+Events:
+  Type     Reason            Age                From                   Message
+  ----     ------            ----               ----                   -------
+  Normal   SuccessfulCreate  15s                replicaset-controller  Created pod: lab-quota-799b7d8f4b-btlq4
+  Warning  FailedCreate      15s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-9t4c8" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      15s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-v6r6r" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      15s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-fnwdz" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      15s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-p4zt9" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      15s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-8tlvd" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      15s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-6wm9n" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      15s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-nlk7f" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      14s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-82pwh" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      14s                replicaset-controller  Error creating: pods "lab-quota-799b7d8f4b-w6mdb" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+  Warning  FailedCreate      11s (x4 over 13s)  replicaset-controller  (combined from similar events): Error creating: pods "lab-quota-799b7d8f4b-5fmxs" is forbidden: exceeded quota: compute-deploy, requested: requests.cpu=2, used: requests.cpu=2100m, limited: requests.cpu=3
+=== cleanup ===
+deployment.apps "lab-quota" deleted from korabcenaj-dev namespace

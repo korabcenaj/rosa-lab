@@ -1,0 +1,12 @@
+=== Case A: ignores SIGTERM (terminationGracePeriodSeconds: 5) ===
+pod/lab-sigterm-ignore created
+pod/lab-sigterm-ignore condition met
+delete start: 2026-12-25T20:48:58Z
+pod "lab-sigterm-ignore" deleted from korabcenaj-dev namespace
+delete end: 2026-12-25T20:49:06Z elapsed=8s
+=== Case B: handles SIGTERM cleanly ===
+pod/lab-sigterm-clean created
+pod/lab-sigterm-clean condition met
+delete start: 2026-12-25T20:49:10Z
+pod "lab-sigterm-clean" deleted from korabcenaj-dev namespace
+delete end: 2026-12-25T20:49:13Z elapsed=3s

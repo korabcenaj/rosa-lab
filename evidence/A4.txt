@@ -1,0 +1,34 @@
+=== A4: deployment hello resources ===
+{"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"50m","memory":"64Mi"}}
+=== A4: limitrange ===
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: LimitRange
+  metadata:
+    annotations:
+      toolchain.dev.openshift.com/last-applied-configuration: '{"apiVersion":"v1","kind":"LimitRange","metadata":{"labels":{"toolchain.dev.openshift.com/provider":"codeready-toolchain","toolchain.dev.openshift.com/space":"korabcenaj"},"name":"resource-limits","namespace":"korabcenaj-dev"},"spec":{"limits":[{"default":{"cpu":"1000m","memory":"1000Mi"},"defaultRequest":{"cpu":"10m","memory":"64Mi"},"type":"Container"}]}}'
+    creationTimestamp: "2026-12-23T21:27:51Z"
+    labels:
+      toolchain.dev.openshift.com/provider: codeready-toolchain
+      toolchain.dev.openshift.com/space: korabcenaj
+    name: resource-limits
+    namespace: korabcenaj-dev
+    resourceVersion: "7421880624"
+    uid: 59abf5e3-b4f7-42ab-9a3c-85f2c0d0c2f3
+  spec:
+    limits:
+    - default:
+        cpu: "1"
+        memory: 1000Mi
+      defaultRequest:
+        cpu: 10m
+        memory: 64Mi
+      type: Container
+kind: List
+metadata:
+  resourceVersion: ""
+=== A4: pod cgroups ===
+POD=pod/hello-5bbfb9896c-8j7gt
+134217728
+20000 100000

@@ -1,0 +1,22 @@
+Name:                                                  hello
+Namespace:                                             korabcenaj-dev
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Fri, 25 Dec 2026 15:45:19 +0100
+Reference:                                             Deployment/hello
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  2% (1m) / 70%
+Min replicas:                                          2
+Max replicas:                                          5
+Deployment pods:                                       5 current / 5 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas      the desired replica count is more than the maximum replica count
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  2m37s  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  2m22s  horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target

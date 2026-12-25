@@ -1,0 +1,40 @@
+2026-12-24T19:36:37.546Z Scenario C start: probe.sh C-probes-2replicas 60
+2026-12-24T19:36:47.558Z Scenario C action: oc delete pod -l deployment=hello
+pod "hello-5bbfb9896c-8j7gt" deleted from korabcenaj-dev namespace
+pod "hello-5bbfb9896c-vrvmn" deleted from korabcenaj-dev namespace
+2026-12-24T19:37:39.233Z Scenario C probe finished (exit 0)
+2026-12-24T19:43:57.521Z Scenario D start: probe.sh D-oom-2replicas 60
+2026-12-24T19:44:07.530Z Scenario D action: oc exec pod/hello-5bbfb9896c-qftpb -- python3 -c "x='a'*(300*1024*1024)"
+command terminated with exit code 137
+2026-12-24T19:44:09.941Z Scenario D exec exit code: 137
+2026-12-24T19:44:59.644Z Scenario D probe finished (exit 0)
+2026-12-24T20:06:27.703Z Scenario A prep: scale=1, remove readiness & liveness probes
+deployment.apps/hello scaled
+deployment.apps/hello probes updated
+deployment.apps/hello probes updated
+2026-12-24T20:06:34.625Z Scenario A start: probe.sh A-baseline 60
+2026-12-24T20:06:44.635Z Scenario A action: oc delete pod -l deployment=hello
+pod "hello-5868d8c55b-5jdw8" deleted from korabcenaj-dev namespace
+pod "hello-5bbfb9896c-qftpb" deleted from korabcenaj-dev namespace
+pod "hello-5bbfb9896c-xp9hr" deleted from korabcenaj-dev namespace
+pod "hello-67d7d5646f-xlp9r" deleted from korabcenaj-dev namespace
+2026-12-24T20:07:36.258Z Scenario A probe finished (exit 0)
+2026-12-24T20:23:29.250Z Scenario B prep: add readiness & liveness probes
+deployment.apps/hello probes updated
+deployment.apps/hello probes updated
+2026-12-24T20:23:41.430Z Scenario B start: probe.sh B-probes-1replica 60
+2026-12-24T20:23:51.440Z Scenario B action: oc delete pod -l deployment=hello
+pod "hello-5bbfb9896c-fgf98" deleted from korabcenaj-dev namespace
+pod "hello-5dfd995f6b-4qmz6" deleted from korabcenaj-dev namespace
+pod "hello-67d7d5646f-v4zlq" deleted from korabcenaj-dev namespace
+2026-12-24T20:24:42.115Z Scenario B probe finished (exit 0)
+2026-12-24T20:24:43.854Z Restore: oc scale deployment/hello --replicas=2
+deployment.apps/hello scaled
+2026-12-24T21:24:26.853Z C2 prep: add readiness & liveness probes, scale=2
+deployment.apps/hello probes updated
+deployment.apps/hello probes updated
+deployment.apps/hello scaled
+2026-12-24T21:24:40.965Z C2 start: probe.sh C2-kill-one-pod 60 (target pod/hello-5bbfb9896c-d99nn)
+2026-12-24T21:24:50.976Z C2 action: oc delete pod/hello-5bbfb9896c-d99nn
+pod "hello-5bbfb9896c-d99nn" deleted from korabcenaj-dev namespace
+2026-12-24T21:25:42.975Z C2 probe finished (exit 0)

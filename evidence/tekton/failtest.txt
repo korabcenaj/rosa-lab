@@ -1,0 +1,8 @@
+=== TaskRuns ===
+NAME                            SUCCEEDED   REASON       STARTTIME   COMPLETIONTIME
+hello-ci-failtest-vcls8-clone   True        Succeeded    40s         20s
+hello-ci-failtest-vcls8-test    False       StepFailed   20s         7s
+=== Skipped tasks ===
+[{"name":"build","reason":"PipelineRun was stopping"},{"name":"smoke-test","reason":"PipelineRun was stopping"}]
+=== Delete failtest run ===
+pipelinerun.tekton.dev "hello-ci-failtest-vcls8" deleted from korabcenaj-dev namespace

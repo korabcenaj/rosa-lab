@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: nettest-allow-hello
+spec:
+  podSelector:
+    matchLabels:
+      run: nettest
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          deployment: hello
+    ports:
+    - {protocol: TCP, port: 8080}

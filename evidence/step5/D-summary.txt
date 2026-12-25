@@ -1,0 +1,9 @@
+File: evidence/step5/D-oom-2replicas.log
+Total requests: 59
+Counts per HTTP code:
+  200: 59
+Non-200 count: 0
+First non-200: none
+Last non-200:  none
+Longest consecutive non-200 run: 0 requests, duration: 0.000 s
+Note: resolution is ~0.5 s plus curl overhead; measures only what an external client sees through the Route.

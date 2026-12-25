@@ -1,0 +1,70 @@
+=== Service hello ===
+NAME    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+hello   ClusterIP   172.30.124.32   <none>        8080/TCP   31h   deployment=hello
+=== EndpointSlice for hello ===
+apiVersion: v1
+items:
+- addressType: IPv4
+  apiVersion: discovery.k8s.io/v1
+  endpoints:
+  - addresses:
+    - 10.128.9.49
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-61-215.ec2.internal
+    targetRef:
+      kind: Pod
+      name: hello-5cb987448f-r57kr
+      namespace: korabcenaj-dev
+      uid: f132aec0-75d1-4457-bdb9-179f5e911996
+    zone: us-east-1b
+  - addresses:
+    - 10.131.22.90
+    conditions:
+      ready: true
+      serving: true
+      terminating: false
+    nodeName: ip-10-0-79-186.ec2.internal
+    targetRef:
+      kind: Pod
+      name: hello-5cb987448f-2ffwj
+      namespace: korabcenaj-dev
+      uid: 2ff158fc-d7e2-4c6f-b84a-6e67a5cc8237
+    zone: us-east-1c
+  kind: EndpointSlice
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: "2026-12-25T20:38:53Z"
+    creationTimestamp: "2026-12-24T13:42:53Z"
+    generateName: hello-
+    generation: 137
+    labels:
+      app: hello
+      app.kubernetes.io/component: hello
+      app.kubernetes.io/instance: hello
+      endpointslice.kubernetes.io/managed-by: endpointslice-controller.k8s.io
+      kubernetes.io/service-name: hello
+    name: hello-5t2wx
+    namespace: korabcenaj-dev
+    ownerReferences:
+    - apiVersion: v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Service
+      name: hello
+      uid: 641b7877-4a63-42d3-9b35-e5304bbdc6cd
+    resourceVersion: "7431855931"
+    uid: f4d793df-33e9-4052-b85a-6c13cf7b4df4
+  ports:
+  - name: 8080-tcp
+    port: 8080
+    protocol: TCP
+kind: List
+metadata:
+  resourceVersion: ""
+=== Pods hello (compare IPs!) ===
+NAME                     READY   STATUS    RESTARTS   AGE     IP             NODE                          NOMINATED NODE   READINESS GATES
+hello-5cb987448f-2ffwj   1/1     Running   0          5h32m   10.131.22.90   ip-10-0-79-186.ec2.internal   <none>           <none>
+hello-5cb987448f-r57kr   1/1     Running   0          5h36m   10.128.9.49    ip-10-0-61-215.ec2.internal   <none>           <none>

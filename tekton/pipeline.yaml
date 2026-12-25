@@ -1,0 +1,75 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: hello-ci
+spec:
+  params:
+  - name: git-url
+    default: https://github.com/korabcenaj/test-app
+  - name: git-revision
+    default: ""            # empty = the repo's default branch
+  workspaces:
+  - name: source
+  tasks:
+  - name: clone
+    taskRef:
+      resolver: cluster
+      params:
+      - {name: kind, value: task}
+      - {name: name, value: git-clone}
+      - {name: namespace, value: openshift-pipelines}
+    workspaces:
+    - {name: output, workspace: source}
+    params:
+    - {name: URL, value: $(params.git-url)}
+    - {name: REVISION, value: $(params.git-revision)}
+    - {name: DELETE_EXISTING, value: "true"}
+  - name: test
+    runAfter: [clone]
+    workspaces:
+    - {name: source, workspace: source}
+    taskSpec:
+      workspaces:
+      - name: source
+      steps:
+      - name: pytest
+        image: registry.access.redhat.com/ubi9/python-311
+        workingDir: $(workspaces.source.path)
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          python3 -m venv /tmp/venv
+          . /tmp/venv/bin/activate
+          pip install -q -r requirements.txt pytest
+          python -m pytest -q
+  - name: build
+    runAfter: [test]
+    params:
+    - {name: commit, value: "$(tasks.clone.results.COMMIT)"}
+    taskSpec:
+      params:
+      - name: commit
+      steps:
+      - name: start-build
+        image: registry.redhat.io/openshift4/ose-cli:latest
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          echo "Building hello at commit $(params.commit)"
+          oc start-build hello --commit="$(params.commit)" --follow
+          oc rollout status deployment/hello --timeout=180s
+  - name: smoke-test
+    runAfter: [build]
+    taskSpec:
+      steps:
+      - name: curl-service
+        image: registry.access.redhat.com/ubi9/ubi-minimal
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          echo "Health check:"
+          curl -sf http://hello:8080/health
+          echo ""
+          echo "Root check:"
+          curl -sf http://hello:8080/
+          echo ""

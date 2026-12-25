@@ -1,0 +1,29 @@
+=== oc run userns-v3-test ===
+pod/userns-v3-test created
+=== wait Ready ===
+pod/userns-v3-test condition met
+=== scc and hostUsers ===
+restricted-v3
+false
+=== /proc/self/uid_map ===
+         0  368771072      65536
+=== id ===
+uid=1000(1000) gid=0(root) groups=0(root),1000
+=== describe pod tail -15 ===
+    Optional:                false
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/memory-pressure:NoSchedule op=Exists
+                             node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason          Age   From               Message
+  ----    ------          ----  ----               -------
+  Normal  Scheduled       9s    default-scheduler  Successfully assigned korabcenaj-dev/userns-v3-test to ip-10-0-61-215.ec2.internal
+  Normal  AddedInterface  9s    multus             Add eth0 [10.128.8.182/23] from ovn-kubernetes
+  Normal  Pulling         9s    kubelet            spec.containers{userns-v3-test}: Pulling image "registry.access.redhat.com/ubi9/ubi-minimal"
+  Normal  Pulled          8s    kubelet            spec.containers{userns-v3-test}: Successfully pulled image "registry.access.redhat.com/ubi9/ubi-minimal" in 672ms (672ms including waiting). Image size: 108696194 bytes.
+  Normal  Created         8s    kubelet            spec.containers{userns-v3-test}: Container created
+  Normal  Started         8s    kubelet            spec.containers{userns-v3-test}: Container started
+=== delete pod ===
+pod "userns-v3-test" deleted from korabcenaj-dev namespace

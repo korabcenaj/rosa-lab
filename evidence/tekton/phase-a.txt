@@ -1,0 +1,19 @@
+=== git status -sb ===
+## master
+?? __pycache__/
+?? tests/__pycache__/
+=== git branch -vv ===
+* master 58b53a5 Add tests for / and /health
+=== git log --oneline --decorate -5 ===
+58b53a5 (HEAD -> master) Add tests for / and /health
+04ea139 (github/master) first commit
+=== git ls-tree -r HEAD --name-only | grep -i tests ===
+tests/test_app.py
+=== git check-ignore -v tests/test_app.py ===
+not ignored
+=== ls -la tests/ ===
+total 4
+drwxr-xr-x. 1 dev dev  44 Dec 25 15:17 .
+drwxr-xr-x. 1 dev dev 110 Dec 25 15:17 ..
+drwxr-xr-x. 1 dev dev  74 Dec 25 15:17 __pycache__
+-rw-r--r--. 1 dev dev 209 Dec 25 15:17 test_app.py

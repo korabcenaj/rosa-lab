@@ -1,0 +1,8 @@
+=== Scenario D exec exit code ===
+137
+=== oc get pods -l deployment=hello ===
+NAME                     READY   STATUS    RESTARTS      AGE
+hello-5bbfb9896c-qftpb   1/1     Running   1 (52s ago)   8m12s
+hello-5bbfb9896c-xp9hr   1/1     Running   0             8m12s
+=== oc describe pod pod/hello-5bbfb9896c-qftpb | grep -A6 'Last State' ===
+error: there is no need to specify a resource type as a separate argument when passing arguments in resource/name form (e.g. 'oc get resource/<resource_name>' instead of 'oc get resource resource/<resource_name>'

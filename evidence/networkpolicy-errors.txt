@@ -1,0 +1,32 @@
+pod/nettest created
+pod/nettest condition met
+SVC_IP=172.30.124.32
+=== 2a: deny-all egress ===
+networkpolicy.networking.k8s.io/nettest-deny-egress created
+--- by name ---
+curl: (28) Resolving timed out after 5000 milliseconds
+command terminated with exit code 28
+RC=28
+--- by Service IP ---
+curl: (28) Connection timed out after 5000 milliseconds
+command terminated with exit code 28
+RC=28
+=== 2b: allow DNS only ===
+networkpolicy.networking.k8s.io/nettest-allow-dns created
+curl: (28) Connection timed out after 5000 milliseconds
+command terminated with exit code 28
+RC=28
+=== 2c: allow hello:8080 only ===
+networkpolicy.networking.k8s.io/nettest-allow-hello created
+--- hello:8080 ---
+Hello from OpenShift
+RC=0
+--- example.com ---
+curl: (28) Failed to connect to example.com port 443: Connection timed out
+command terminated with exit code 28
+RC=28
+=== Cleanup ===
+pod "nettest" deleted from korabcenaj-dev namespace
+networkpolicy.networking.k8s.io "nettest-deny-egress" deleted from korabcenaj-dev namespace
+networkpolicy.networking.k8s.io "nettest-allow-dns" deleted from korabcenaj-dev namespace
+networkpolicy.networking.k8s.io "nettest-allow-hello" deleted from korabcenaj-dev namespace

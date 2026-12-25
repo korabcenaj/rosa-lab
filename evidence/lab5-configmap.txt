@@ -1,0 +1,37 @@
+configmap/lab-cfg created
+pod/lab-cfg-pod created
+pod/lab-cfg-pod condition met
+=== BEFORE PATCH ===
+env=v1 file=v1
+total 0
+drwxrwsrwx. 3 root 1001820000 75 Dec 25 20:27 .
+dr-xr-xr-x. 1 root root       39 Dec 25 20:27 ..
+drwxr-sr-x. 2 root 1001820000 22 Dec 25 20:27 ..2026_12_25_20_27_51.705965285
+lrwxrwxrwx. 1 root 1001820000 31 Dec 25 20:27 ..data -> ..2026_12_25_20_27_51.705965285
+lrwxrwxrwx. 1 root 1001820000 15 Dec 25 20:27 greeting -> ..data/greeting
+=== PATCH ConfigMap -> v2 ===
+configmap/lab-cfg patched
+=== WAIT FOR VOLUME SYNC (up to 90s) ===
+t=5s file=v1
+t=10s file=v1
+t=15s file=v1
+t=20s file=v1
+t=25s file=v1
+t=30s file=v1
+t=35s file=v1
+t=40s file=v1
+t=45s file=v1
+t=50s file=v1
+t=55s file=v1
+t=60s file=v2
+=== AFTER SYNC ===
+env=v1 file=v2
+total 0
+drwxrwsrwx. 3 root 1001820000 76 Dec 25 20:29 .
+dr-xr-xr-x. 1 root root       39 Dec 25 20:27 ..
+drwxr-sr-x. 2 root 1001820000 22 Dec 25 20:29 ..2026_12_25_20_29_12.3642114329
+lrwxrwxrwx. 1 root 1001820000 32 Dec 25 20:29 ..data -> ..2026_12_25_20_29_12.3642114329
+lrwxrwxrwx. 1 root 1001820000 15 Dec 25 20:27 greeting -> ..data/greeting
+=== CLEANUP ===
+pod "lab-cfg-pod" deleted from korabcenaj-dev namespace
+configmap "lab-cfg" deleted from korabcenaj-dev namespace
